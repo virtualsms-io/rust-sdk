@@ -23,7 +23,10 @@ impl VirtualSms {
     ///
     /// The signing secret is returned exactly once, on this call only —
     /// store it immediately, it cannot be retrieved again.
-    pub async fn create_webhook(&self, params: CreateWebhookParams) -> Result<CreateWebhookResult, Error> {
+    pub async fn create_webhook(
+        &self,
+        params: CreateWebhookParams,
+    ) -> Result<CreateWebhookResult, Error> {
         self.require_api_key()?;
         self.mutate_typed(
             Method::POST,
@@ -41,14 +44,19 @@ impl VirtualSms {
     /// Get one webhook by id (no secret). Requires an API key.
     pub async fn get_webhook(&self, id: &str) -> Result<GetWebhookResult, Error> {
         self.require_api_key()?;
-        self.get_typed(&format!("/customer/webhooks/{id}"), &[]).await
+        self.get_typed(&format!("/customer/webhooks/{id}"), &[])
+            .await
     }
 
     /// Partial update (url/description/events/threshold/active/paused). At
     /// least one field on `params` must be `Some`, or the backend returns a
     /// 400. Un-pausing (`paused: Some(false)` when previously `true`) resets
     /// `failure_count_consecutive` to 0 server-side. Requires an API key.
-    pub async fn update_webhook(&self, id: &str, params: UpdateWebhookParams) -> Result<UpdateWebhookResult, Error> {
+    pub async fn update_webhook(
+        &self,
+        id: &str,
+        params: UpdateWebhookParams,
+    ) -> Result<UpdateWebhookResult, Error> {
         self.require_api_key()?;
         self.mutate_typed(
             Method::PATCH,

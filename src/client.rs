@@ -100,7 +100,11 @@ impl VirtualSms {
     }
 
     /// GET returning raw JSON, with the bounded retry policy applied.
-    pub(crate) async fn get_raw(&self, path: &str, query: &[(&str, String)]) -> Result<Value, Error> {
+    pub(crate) async fn get_raw(
+        &self,
+        path: &str,
+        query: &[(&str, String)],
+    ) -> Result<Value, Error> {
         let mut attempt: u32 = 0;
         loop {
             attempt += 1;

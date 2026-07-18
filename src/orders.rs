@@ -74,10 +74,7 @@ impl VirtualSms {
     /// no auth required.
     pub async fn list_services(&self) -> Result<Vec<Service>, Error> {
         let raw = self.get_raw("/customer/services", &[]).await?;
-        let list = raw
-            .get("services")
-            .cloned()
-            .unwrap_or(raw);
+        let list = raw.get("services").cloned().unwrap_or(raw);
         let arr = list.as_array().cloned().unwrap_or_default();
         Ok(arr
             .into_iter()
@@ -94,7 +91,10 @@ impl VirtualSms {
                     .and_then(|v| v.as_str())
                     .unwrap_or_default()
                     .to_string(),
-                icon: s.get("icon").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                icon: s
+                    .get("icon")
+                    .and_then(|v| v.as_str())
+                    .map(|s| s.to_string()),
             })
             .collect())
     }
@@ -119,7 +119,10 @@ impl VirtualSms {
                     .and_then(|v| v.as_str())
                     .unwrap_or_default()
                     .to_string(),
-                flag: c.get("flag").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                flag: c
+                    .get("flag")
+                    .and_then(|v| v.as_str())
+                    .map(|s| s.to_string()),
             })
             .collect())
     }
@@ -223,7 +226,8 @@ impl VirtualSms {
     /// Full order detail including any received SMS. Requires an API key.
     pub async fn get_order(&self, order_id: &str) -> Result<Order, Error> {
         self.require_api_key()?;
-        self.get_typed(&format!("/customer/order/{order_id}"), &[]).await
+        self.get_typed(&format!("/customer/order/{order_id}"), &[])
+            .await
     }
 
     /// Poll for SMS delivery on an order — a thin wrapper over `get_order`
@@ -241,7 +245,11 @@ impl VirtualSms {
         Ok(GetSmsResult {
             status: order.status,
             phone_number: order.phone_number,
-            messages: if messages.is_empty() { None } else { Some(messages) },
+            messages: if messages.is_empty() {
+                None
+            } else {
+                Some(messages)
+            },
             sms_code: code.clone(),
             sms_text: first_content,
             code,
@@ -272,7 +280,10 @@ impl VirtualSms {
 
         let build_success = |order: &Order, method: DeliveryMethod, start: std::time::Instant| {
             let messages = messages_from_order(order);
-            let first_content = messages.first().map(|m| m.content.clone()).unwrap_or_default();
+            let first_content = messages
+                .first()
+                .map(|m| m.content.clone())
+                .unwrap_or_default();
             let code = extract_code(&first_content);
             WaitForSmsResult {
                 success: true,
@@ -405,11 +416,27 @@ impl VirtualSms {
                             .get("price_charged")
                             .or_else(|| o.get("price"))
                             .and_then(|v| v.as_f64()),
-                        created_at: o.get("created_at").and_then(|v| v.as_str()).map(|s| s.to_string()),
-                        expires_at: o.get("expires_at").and_then(|v| v.as_str()).map(|s| s.to_string()),
-                        status: o.get("status").and_then(|v| v.as_str()).unwrap_or_default().to_string(),
-                        sms_code: o.get("sms_code").and_then(|v| v.as_str()).map(|s| s.to_string()),
-                        sms_text: o.get("sms_text").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                        created_at: o
+                            .get("created_at")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s.to_string()),
+                        expires_at: o
+                            .get("expires_at")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s.to_string()),
+                        status: o
+                            .get("status")
+                            .and_then(|v| v.as_str())
+                            .unwrap_or_default()
+                            .to_string(),
+                        sms_code: o
+                            .get("sms_code")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s.to_string()),
+                        sms_text: o
+                            .get("sms_text")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s.to_string()),
                         messages: None,
                         sms_received: None,
                         cancel_available_at: o
@@ -431,7 +458,10 @@ impl VirtualSms {
     /// Order history with client-side filtering (service/country/since_days)
     /// and a server-cap-aware `limit` (default 20, hard cap 50). Requires
     /// an API key.
-    pub async fn order_history(&self, params: OrderHistoryParams) -> Result<OrderHistoryResult, Error> {
+    pub async fn order_history(
+        &self,
+        params: OrderHistoryParams,
+    ) -> Result<OrderHistoryResult, Error> {
         let limit = params.limit.unwrap_or(20).min(50) as usize;
         let orders = self.list_orders(params.status.as_deref()).await?;
 
@@ -554,10 +584,15 @@ impl VirtualSms {
                     0.7
                 } else {
                     let query_tokens: Vec<&str> = query_trimmed.split_whitespace().collect();
-                    let name_tokens: Vec<&str> = name.split(|c| c == ' ' || c == '_' || c == '-').collect();
+                    let name_tokens: Vec<&str> =
+                        name.split(|c| c == ' ' || c == '_' || c == '-').collect();
                     let matches = query_tokens
                         .iter()
-                        .filter(|qt| name_tokens.iter().any(|nt| nt.contains(*qt) || qt.contains(nt)))
+                        .filter(|qt| {
+                            name_tokens
+                                .iter()
+                                .any(|nt| nt.contains(*qt) || qt.contains(nt))
+                        })
                         .count();
                     if matches > 0 {
                         (matches as f64 / query_tokens.len().max(name_tokens.len()) as f64) * 0.6
@@ -590,7 +625,9 @@ impl VirtualSms {
                 query: query.to_string(),
                 matches: scored,
                 message: None,
-                tip: Some("Use the \"code\" field as the service parameter in other methods.".to_string()),
+                tip: Some(
+                    "Use the \"code\" field as the service parameter in other methods.".to_string(),
+                ),
             })
         }
     }
@@ -599,7 +636,11 @@ impl VirtualSms {
     /// Sourced from the catalog's real per-country `count` (same source
     /// `get_price` uses) — NOT a fan-out over `/price` per country. Public,
     /// no auth required.
-    pub async fn find_cheapest(&self, service: &str, limit: Option<usize>) -> Result<FindCheapestResult, Error> {
+    pub async fn find_cheapest(
+        &self,
+        service: &str,
+        limit: Option<usize>,
+    ) -> Result<FindCheapestResult, Error> {
         let limit = limit.unwrap_or(5);
         let catalog = self.get_catalog_countries(service).await?;
 

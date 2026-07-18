@@ -16,7 +16,10 @@ async fn main() -> Result<(), virtualsms::Error> {
         println!("wa/GB is out of stock right now — try find_cheapest for alternatives.");
         let cheapest = client.find_cheapest("wa", Some(5)).await?;
         for opt in &cheapest.cheapest_options {
-            println!("  {} ({}) — ${:.2}", opt.country_name, opt.country, opt.price_usd);
+            println!(
+                "  {} ({}) — ${:.2}",
+                opt.country_name, opt.country, opt.price_usd
+            );
         }
         return Ok(());
     }

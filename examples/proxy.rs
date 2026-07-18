@@ -25,7 +25,10 @@ async fn main() -> Result<(), virtualsms::Error> {
             idempotency_key: None,
         })
         .await?;
-    println!("bought proxy {} ({} GB remaining)", purchase.proxy_id, purchase.gb_remaining);
+    println!(
+        "bought proxy {} ({} GB remaining)",
+        purchase.proxy_id, purchase.gb_remaining
+    );
 
     // 3. Compose a connection string for a specific country.
     let endpoint = client

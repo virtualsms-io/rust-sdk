@@ -34,7 +34,10 @@ fn build_proxy_username(
         }
     }
     if let Some(idx) = sticky_index {
-        u.push_str(&format!(";sessid.s{idx};sessttl.{}", sticky_minutes.unwrap_or(10)));
+        u.push_str(&format!(
+            ";sessid.s{idx};sessttl.{}",
+            sticky_minutes.unwrap_or(10)
+        ));
     }
     u
 }
@@ -51,7 +54,11 @@ fn build_proxy_endpoint_string(
         ProxyEndpointFormat::HostPortUserPass => format!("{host}:{port}:{user}:{pass}"),
         ProxyEndpointFormat::UserPassAtHostPort => format!("{user}:{pass}@{host}:{port}"),
         ProxyEndpointFormat::Curl => {
-            let scheme = if protocol == ProxyProtocol::Socks5 { "socks5h" } else { "http" };
+            let scheme = if protocol == ProxyProtocol::Socks5 {
+                "socks5h"
+            } else {
+                "http"
+            };
             format!("curl -x \"{scheme}://{user}:{pass}@{host}:{port}\" https://api.ipify.org")
         }
     }
@@ -69,10 +76,16 @@ pub fn build_proxy_endpoint_result(
     let target_by = params.target_by.unwrap_or(ProxyTargetBy::Country);
     let session = params.session.unwrap_or(ProxySession::Rotating);
     let protocol = params.protocol.unwrap_or(ProxyProtocol::Http);
-    let format = params.format.unwrap_or(ProxyEndpointFormat::HostPortUserPass);
+    let format = params
+        .format
+        .unwrap_or(ProxyEndpointFormat::HostPortUserPass);
     let ttl = params.sticky_ttl_minutes.unwrap_or(10);
     let count = params.count.unwrap_or(1).clamp(1, 100);
-    let port = if protocol == ProxyProtocol::Socks5 { PROXY_SOCKS5_PORT } else { PROXY_HTTP_PORT };
+    let port = if protocol == ProxyProtocol::Socks5 {
+        PROXY_SOCKS5_PORT
+    } else {
+        PROXY_HTTP_PORT
+    };
 
     let premium_2x = target_by != ProxyTargetBy::Country
         && params.location_code.as_deref().unwrap_or("").trim() != ""
@@ -87,7 +100,14 @@ pub fn build_proxy_endpoint_result(
             None,
             None,
         );
-        let ep = build_proxy_endpoint_string(&proxy.proxy_host, port, &user, &proxy.proxy_password, format, protocol);
+        let ep = build_proxy_endpoint_string(
+            &proxy.proxy_host,
+            port,
+            &user,
+            &proxy.proxy_password,
+            format,
+            protocol,
+        );
         vec![ep; count as usize]
     } else {
         (1..=count)
@@ -100,7 +120,14 @@ pub fn build_proxy_endpoint_result(
                     Some(i),
                     Some(ttl),
                 );
-                build_proxy_endpoint_string(&proxy.proxy_host, port, &user, &proxy.proxy_password, format, protocol)
+                build_proxy_endpoint_string(
+                    &proxy.proxy_host,
+                    port,
+                    &user,
+                    &proxy.proxy_password,
+                    format,
+                    protocol,
+                )
             })
             .collect()
     };
@@ -110,8 +137,16 @@ pub fn build_proxy_endpoint_result(
         pool_type: proxy.pool_type.clone(),
         host: proxy.proxy_host.clone(),
         port,
-        protocol: if protocol == ProxyProtocol::Socks5 { "SOCKS5".to_string() } else { "HTTP".to_string() },
-        session: if session == ProxySession::Sticky { "sticky".to_string() } else { "rotating".to_string() },
+        protocol: if protocol == ProxyProtocol::Socks5 {
+            "SOCKS5".to_string()
+        } else {
+            "HTTP".to_string()
+        },
+        session: if session == ProxySession::Sticky {
+            "sticky".to_string()
+        } else {
+            "rotating".to_string()
+        },
         sticky_ttl_minutes: (session == ProxySession::Sticky).then_some(ttl),
         country_code: params.country_code.clone(),
         target_by: target_by.as_str().to_string(),
@@ -154,18 +189,27 @@ impl VirtualSms {
     }
 
     /// Get a fresh exit IP for an existing proxy. Requires an API key.
-    pub async fn rotate_proxy(&self, proxy_id: &str, port: Option<u16>) -> Result<ProxyRotateResult, Error> {
+    pub async fn rotate_proxy(
+        &self,
+        proxy_id: &str,
+        port: Option<u16>,
+    ) -> Result<ProxyRotateResult, Error> {
         self.require_api_key()?;
         let body = port.map(|p| json!({ "port": p }));
-        self.mutate_typed(Method::POST, &format!("/proxies/{proxy_id}/rotate"), body.as_ref())
-            .await
+        self.mutate_typed(
+            Method::POST,
+            &format!("/proxies/{proxy_id}/rotate"),
+            body.as_ref(),
+        )
+        .await
     }
 
     /// Cached GB used/remaining (refreshed ~5min, no upstream call).
     /// Requires an API key.
     pub async fn get_proxy_usage(&self, proxy_id: &str) -> Result<ProxyUsage, Error> {
         self.require_api_key()?;
-        self.get_typed(&format!("/proxies/{proxy_id}/usage"), &[]).await
+        self.get_typed(&format!("/proxies/{proxy_id}/usage"), &[])
+            .await
     }
 
     /// Per-day GB/requests series, 7d or 30d (default 7d). Requires an API
@@ -179,7 +223,8 @@ impl VirtualSms {
         let query: Vec<(&str, String)> = range
             .map(|r| vec![("range", r.as_str().to_string())])
             .unwrap_or_default();
-        self.get_typed(&format!("/proxies/{proxy_id}/usage-history"), &query).await
+        self.get_typed(&format!("/proxies/{proxy_id}/usage-history"), &query)
+            .await
     }
 
     /// Persist default geo-targeting on a proxy sub-user. Country-only is
@@ -206,7 +251,11 @@ impl VirtualSms {
     /// Dial out through the proxy, reporting exit IP/country/city/ISP/
     /// latency. Rate-limited to ~1 call per 20s per proxy. Requires an API
     /// key.
-    pub async fn test_proxy(&self, proxy_id: &str, params: TestProxyParams) -> Result<ProxyTestResult, Error> {
+    pub async fn test_proxy(
+        &self,
+        proxy_id: &str,
+        params: TestProxyParams,
+    ) -> Result<ProxyTestResult, Error> {
         self.require_api_key()?;
         self.mutate_typed(
             Method::POST,
@@ -261,7 +310,12 @@ impl VirtualSms {
         let proxy = proxies
             .into_iter()
             .find(|p| p.proxy_id == params.proxy_id)
-            .ok_or_else(|| Error::NotFound(format!("proxy {} does not exist on this account", params.proxy_id)))?;
+            .ok_or_else(|| {
+                Error::NotFound(format!(
+                    "proxy {} does not exist on this account",
+                    params.proxy_id
+                ))
+            })?;
         Ok(build_proxy_endpoint_result(&proxy, &params))
     }
 }
