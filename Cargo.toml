@@ -1,0 +1,37 @@
+[package]
+name = "virtualsms"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Native async Rust client for the VirtualSMS REST API v1 — on-demand SMS verification numbers, SIM rentals, and proxies."
+license = "MIT"
+repository = "https://github.com/virtualsms-io/rust-sdk"
+homepage = "https://virtualsms.io"
+documentation = "https://docs.rs/virtualsms"
+readme = "README.md"
+keywords = ["sms", "verification", "proxy", "api-client", "otp"]
+categories = ["api-bindings", "asynchronous", "web-programming::http-client"]
+exclude = [".github/*"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["time", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[[example]]
+name = "activation"
+path = "examples/activation.rs"
+
+[[example]]
+name = "rental"
+path = "examples/rental.rs"
+
+[[example]]
+name = "proxy"
+path = "examples/proxy.rs"
