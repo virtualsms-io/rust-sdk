@@ -22,4 +22,6 @@ jobs:
         run: cargo build
 
       - name: Test
+        env:
+          VIRTUALSMS_API_KEY: ${{ secrets.VIRTUALSMS_API_KEY }}
         run: cargo test

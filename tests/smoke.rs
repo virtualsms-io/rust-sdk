@@ -24,18 +24,20 @@ async fn smoke_get_balance() {
 
 #[tokio::test]
 async fn smoke_list_services() {
-    // Public endpoint — always runs, even without an API key.
-    let client = VirtualSms::anonymous();
+    // Requires a valid key against the live API (not anonymous access
+    // despite the endpoint name), so this skips like the other live tests.
+    let Some(client) = client_or_skip() else { return };
     let services = client.list_services().await.expect("list_services should succeed");
     assert!(!services.is_empty(), "expected at least one service in the catalog");
 }
 
 #[tokio::test]
 async fn smoke_get_price() {
-    // Public endpoint — always runs, even without an API key. Uses a
-    // near-universally-stocked combo; tolerate out-of-stock without failing
-    // the smoke test (stock fluctuates), just verify the call itself works.
-    let client = VirtualSms::anonymous();
+    // Requires a valid key against the live API (not anonymous access
+    // despite the endpoint name), so this skips like the other live tests.
+    // Uses a near-universally-stocked combo; tolerate out-of-stock without
+    // failing the smoke test (stock fluctuates), just verify the call itself works.
+    let Some(client) = client_or_skip() else { return };
     let price = client.get_price("wa", "GB").await.expect("get_price should succeed");
     assert!(price.price_usd >= 0.0);
 }
