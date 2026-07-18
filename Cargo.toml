@@ -3,13 +3,13 @@ name = "virtualsms"
 version = "2.0.0"
 edition = "2021"
 rust-version = "1.75"
-description = "Native async Rust client for the VirtualSMS REST API v1 — on-demand SMS verification numbers, SIM rentals, and proxies."
+description = "Native async Rust client for the VirtualSMS REST API: on-demand SMS verification, dedicated number rentals, and matching-country proxies on real carrier-issued mobile numbers, not VoIP."
 license = "MIT"
 repository = "https://github.com/virtualsms-io/rust-sdk"
 homepage = "https://virtualsms.io"
 documentation = "https://docs.rs/virtualsms"
 readme = "README.md"
-keywords = ["sms", "verification", "proxy", "api-client", "otp"]
+keywords = ["sms-verification", "otp", "virtual-number", "api-client", "ai-agents"]
 categories = ["api-bindings", "asynchronous", "web-programming::http-client"]
 exclude = [".github/*"]
 
