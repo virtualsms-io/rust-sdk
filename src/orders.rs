@@ -585,7 +585,7 @@ impl VirtualSms {
                 } else {
                     let query_tokens: Vec<&str> = query_trimmed.split_whitespace().collect();
                     let name_tokens: Vec<&str> =
-                        name.split(|c| c == ' ' || c == '_' || c == '-').collect();
+                        name.split([' ', '_', '-']).collect();
                     let matches = query_tokens
                         .iter()
                         .filter(|qt| {

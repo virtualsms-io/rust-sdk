@@ -288,7 +288,7 @@ impl VirtualSms {
                     "/rentals",
                     Some(&json!({
                         "country": params.country,
-                        "rental_type": params.service.is_some().then_some("service").unwrap_or("full"),
+                        "rental_type": if params.service.is_some() { "service" } else { "full" },
                         "duration_hours": params.duration_hours,
                         "service": params.service,
                         "auto_renew": params.auto_renew.unwrap_or(false),
