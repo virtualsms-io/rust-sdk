@@ -45,6 +45,10 @@ pub struct CatalogCountry {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Balance {
+    // The live API returns this field as `balance`; every other SDK
+    // (PHP/Ruby/Swift/.NET) already falls back to that name. Accept both
+    // so deserialization matches the real response shape.
+    #[serde(alias = "balance")]
     pub balance_usd: f64,
 }
 
