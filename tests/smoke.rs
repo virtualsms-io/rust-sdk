@@ -17,8 +17,13 @@ fn client_or_skip() -> Option<VirtualSms> {
 
 #[tokio::test]
 async fn smoke_get_balance() {
-    let Some(client) = client_or_skip() else { return };
-    let balance = client.get_balance().await.expect("get_balance should succeed");
+    let Some(client) = client_or_skip() else {
+        return;
+    };
+    let balance = client
+        .get_balance()
+        .await
+        .expect("get_balance should succeed");
     assert!(balance.balance_usd >= 0.0);
 }
 
@@ -26,9 +31,17 @@ async fn smoke_get_balance() {
 async fn smoke_list_services() {
     // Requires a valid key against the live API (not anonymous access
     // despite the endpoint name), so this skips like the other live tests.
-    let Some(client) = client_or_skip() else { return };
-    let services = client.list_services().await.expect("list_services should succeed");
-    assert!(!services.is_empty(), "expected at least one service in the catalog");
+    let Some(client) = client_or_skip() else {
+        return;
+    };
+    let services = client
+        .list_services()
+        .await
+        .expect("list_services should succeed");
+    assert!(
+        !services.is_empty(),
+        "expected at least one service in the catalog"
+    );
 }
 
 #[tokio::test]
@@ -37,7 +50,12 @@ async fn smoke_get_price() {
     // despite the endpoint name), so this skips like the other live tests.
     // Uses a near-universally-stocked combo; tolerate out-of-stock without
     // failing the smoke test (stock fluctuates), just verify the call itself works.
-    let Some(client) = client_or_skip() else { return };
-    let price = client.get_price("wa", "GB").await.expect("get_price should succeed");
+    let Some(client) = client_or_skip() else {
+        return;
+    };
+    let price = client
+        .get_price("wa", "GB")
+        .await
+        .expect("get_price should succeed");
     assert!(price.price_usd >= 0.0);
 }

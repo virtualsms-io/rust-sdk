@@ -11,7 +11,10 @@ fn topn(rec: &HashMap<String, i64>, n: usize) -> Vec<KeyCount> {
     entries
         .into_iter()
         .take(n)
-        .map(|(k, v)| KeyCount { key: k.clone(), count: *v })
+        .map(|(k, v)| KeyCount {
+            key: k.clone(),
+            count: *v,
+        })
         .collect()
 }
 
@@ -29,7 +32,10 @@ impl VirtualSms {
     }
 
     /// Paginated transaction history. Requires an API key.
-    pub async fn get_transactions(&self, params: GetTransactionsParams) -> Result<TransactionsPage, Error> {
+    pub async fn get_transactions(
+        &self,
+        params: GetTransactionsParams,
+    ) -> Result<TransactionsPage, Error> {
         self.require_api_key()?;
         let mut query: Vec<(&str, String)> = Vec::new();
         if let Some(t) = params.kind {

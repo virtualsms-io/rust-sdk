@@ -22,25 +22,152 @@ fn platform_tier_country_ids() -> &'static HashMap<&'static str, i64> {
     static MAP: OnceLock<HashMap<&'static str, i64>> = OnceLock::new();
     MAP.get_or_init(|| {
         HashMap::from([
-            ("RU", 0), ("UA", 1), ("KZ", 2), ("CN", 3), ("PH", 4), ("MM", 5), ("ID", 6), ("MY", 7),
-            ("KE", 8), ("TZ", 9), ("VN", 10), ("KG", 11), ("IL", 13), ("HK", 14), ("PL", 15), ("GB", 16),
-            ("MG", 17), ("CD", 18), ("NG", 19), ("MO", 20), ("EG", 21), ("IN", 22), ("IE", 23), ("KH", 24),
-            ("LA", 25), ("HT", 26), ("CI", 27), ("GM", 28), ("RS", 29), ("YE", 30), ("ZA", 31), ("RO", 32),
-            ("CO", 33), ("EE", 34), ("AZ", 35), ("CA", 36), ("MA", 37), ("GH", 38), ("AR", 39), ("UZ", 40),
-            ("CM", 41), ("TD", 42), ("DE", 43), ("LT", 44), ("HR", 45), ("SE", 46), ("IQ", 47), ("NL", 48),
-            ("LV", 49), ("AT", 50), ("BY", 51), ("TH", 52), ("SA", 53), ("MX", 54), ("TW", 55), ("ES", 56),
-            ("IR", 57), ("DZ", 58), ("SI", 59), ("BD", 60), ("SN", 61), ("TR", 62), ("CZ", 63), ("LK", 64),
-            ("PE", 65), ("PK", 66), ("NZ", 67), ("GN", 68), ("ML", 69), ("VE", 70), ("ET", 71), ("MN", 72),
-            ("BR", 73), ("AF", 74), ("UG", 75), ("AO", 76), ("CY", 77), ("FR", 78), ("PG", 79), ("MZ", 80),
-            ("NP", 81), ("BE", 82), ("BG", 83), ("HU", 84), ("MD", 85), ("IT", 86), ("PY", 87), ("HN", 88),
-            ("TN", 89), ("NI", 90), ("TL", 91), ("BO", 92), ("CR", 93), ("GT", 94), ("AE", 95), ("ZW", 96),
-            ("PR", 97), ("SD", 98), ("TG", 99), ("KW", 100), ("SV", 101), ("LY", 102), ("JM", 103), ("TT", 104),
-            ("EC", 105), ("SZ", 106), ("OM", 107), ("BA", 108), ("DO", 109), ("SY", 110), ("QA", 111), ("PA", 112),
-            ("CU", 113), ("MR", 114), ("SL", 115), ("JO", 116), ("PT", 117), ("BB", 118), ("BI", 119), ("BJ", 120),
-            ("BN", 121), ("BS", 122), ("BW", 123), ("CF", 125), ("GD", 127), ("GE", 128), ("GR", 129), ("GW", 130),
-            ("GY", 131), ("IS", 132), ("KM", 133), ("KN", 134), ("LR", 135), ("LS", 136), ("MW", 137), ("NA", 138),
-            ("NE", 139), ("RW", 140), ("SK", 141), ("SR", 142), ("TJ", 143), ("MC", 144), ("BH", 145), ("RE", 146),
-            ("ZM", 147), ("US", 187),
+            ("RU", 0),
+            ("UA", 1),
+            ("KZ", 2),
+            ("CN", 3),
+            ("PH", 4),
+            ("MM", 5),
+            ("ID", 6),
+            ("MY", 7),
+            ("KE", 8),
+            ("TZ", 9),
+            ("VN", 10),
+            ("KG", 11),
+            ("IL", 13),
+            ("HK", 14),
+            ("PL", 15),
+            ("GB", 16),
+            ("MG", 17),
+            ("CD", 18),
+            ("NG", 19),
+            ("MO", 20),
+            ("EG", 21),
+            ("IN", 22),
+            ("IE", 23),
+            ("KH", 24),
+            ("LA", 25),
+            ("HT", 26),
+            ("CI", 27),
+            ("GM", 28),
+            ("RS", 29),
+            ("YE", 30),
+            ("ZA", 31),
+            ("RO", 32),
+            ("CO", 33),
+            ("EE", 34),
+            ("AZ", 35),
+            ("CA", 36),
+            ("MA", 37),
+            ("GH", 38),
+            ("AR", 39),
+            ("UZ", 40),
+            ("CM", 41),
+            ("TD", 42),
+            ("DE", 43),
+            ("LT", 44),
+            ("HR", 45),
+            ("SE", 46),
+            ("IQ", 47),
+            ("NL", 48),
+            ("LV", 49),
+            ("AT", 50),
+            ("BY", 51),
+            ("TH", 52),
+            ("SA", 53),
+            ("MX", 54),
+            ("TW", 55),
+            ("ES", 56),
+            ("IR", 57),
+            ("DZ", 58),
+            ("SI", 59),
+            ("BD", 60),
+            ("SN", 61),
+            ("TR", 62),
+            ("CZ", 63),
+            ("LK", 64),
+            ("PE", 65),
+            ("PK", 66),
+            ("NZ", 67),
+            ("GN", 68),
+            ("ML", 69),
+            ("VE", 70),
+            ("ET", 71),
+            ("MN", 72),
+            ("BR", 73),
+            ("AF", 74),
+            ("UG", 75),
+            ("AO", 76),
+            ("CY", 77),
+            ("FR", 78),
+            ("PG", 79),
+            ("MZ", 80),
+            ("NP", 81),
+            ("BE", 82),
+            ("BG", 83),
+            ("HU", 84),
+            ("MD", 85),
+            ("IT", 86),
+            ("PY", 87),
+            ("HN", 88),
+            ("TN", 89),
+            ("NI", 90),
+            ("TL", 91),
+            ("BO", 92),
+            ("CR", 93),
+            ("GT", 94),
+            ("AE", 95),
+            ("ZW", 96),
+            ("PR", 97),
+            ("SD", 98),
+            ("TG", 99),
+            ("KW", 100),
+            ("SV", 101),
+            ("LY", 102),
+            ("JM", 103),
+            ("TT", 104),
+            ("EC", 105),
+            ("SZ", 106),
+            ("OM", 107),
+            ("BA", 108),
+            ("DO", 109),
+            ("SY", 110),
+            ("QA", 111),
+            ("PA", 112),
+            ("CU", 113),
+            ("MR", 114),
+            ("SL", 115),
+            ("JO", 116),
+            ("PT", 117),
+            ("BB", 118),
+            ("BI", 119),
+            ("BJ", 120),
+            ("BN", 121),
+            ("BS", 122),
+            ("BW", 123),
+            ("CF", 125),
+            ("GD", 127),
+            ("GE", 128),
+            ("GR", 129),
+            ("GW", 130),
+            ("GY", 131),
+            ("IS", 132),
+            ("KM", 133),
+            ("KN", 134),
+            ("LR", 135),
+            ("LS", 136),
+            ("MW", 137),
+            ("NA", 138),
+            ("NE", 139),
+            ("RW", 140),
+            ("SK", 141),
+            ("SR", 142),
+            ("TJ", 143),
+            ("MC", 144),
+            ("BH", 145),
+            ("RE", 146),
+            ("ZM", 147),
+            ("US", 187),
         ])
     })
 }
@@ -97,13 +224,27 @@ impl VirtualSms {
         Ok(arr
             .into_iter()
             .map(|s| RentalCatalogService {
-                service_id: s.get("service_id").and_then(|v| v.as_str()).unwrap_or_default().to_string(),
-                service_name: s.get("service_name").and_then(|v| v.as_str()).unwrap_or_default().to_string(),
-                physical_count: s.get("physical_count").and_then(|v| v.as_i64()).unwrap_or(0),
+                service_id: s
+                    .get("service_id")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or_default()
+                    .to_string(),
+                service_name: s
+                    .get("service_name")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or_default()
+                    .to_string(),
+                physical_count: s
+                    .get("physical_count")
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0),
                 our_price: s.get("our_price").and_then(|v| v.as_f64()),
                 base_price: s.get("base_price").and_then(|v| v.as_f64()),
                 popular: s.get("popular").and_then(|v| v.as_bool()).unwrap_or(false),
-                icon_url: s.get("icon_url").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                icon_url: s
+                    .get("icon_url")
+                    .and_then(|v| v.as_str())
+                    .map(|s| s.to_string()),
             })
             .collect())
     }
@@ -135,7 +276,10 @@ impl VirtualSms {
     ///   required for this tier; `country` must resolve via the internal
     ///   ISO→numeric-id table (see `rentals_available` with
     ///   `tier: Platform` to discover supported countries).
-    pub async fn create_rental(&self, params: CreateRentalParams) -> Result<CreateRentalResult, Error> {
+    pub async fn create_rental(
+        &self,
+        params: CreateRentalParams,
+    ) -> Result<CreateRentalResult, Error> {
         self.require_api_key()?;
         match params.tier {
             RentalTier::FullAccess => {
@@ -219,7 +363,11 @@ impl VirtualSms {
 
     /// Extend an active rental, charged at the current catalog price.
     /// Requires an API key.
-    pub async fn extend_rental(&self, rental_id: &str, duration_hours: u32) -> Result<RentalActionResult, Error> {
+    pub async fn extend_rental(
+        &self,
+        rental_id: &str,
+        duration_hours: u32,
+    ) -> Result<RentalActionResult, Error> {
         self.require_api_key()?;
         self.mutate_typed(
             Method::POST,
