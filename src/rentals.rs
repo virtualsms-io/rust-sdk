@@ -326,18 +326,33 @@ impl VirtualSms {
 
                 Ok(CreateRentalResult {
                     success: raw.get("success").and_then(|v| v.as_bool()).unwrap_or(true),
-                    rental_id: raw.get("rental_id").and_then(|v| v.as_str()).unwrap_or_default().to_string(),
-                    phone_number: raw.get("phone_number").and_then(|v| v.as_str()).unwrap_or_default().to_string(),
+                    rental_id: raw
+                        .get("rental_id")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                    phone_number: raw
+                        .get("phone_number")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
                     rental_type: None,
                     service: None,
                     duration: None,
                     price: None,
                     started_at: None,
-                    expires_at: raw.get("expires_at").and_then(|v| v.as_str()).unwrap_or_default().to_string(),
+                    expires_at: raw
+                        .get("expires_at")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
                     auto_renew: None,
                     status: Some("active".to_string()),
                     retail_cost: raw.get("retail_cost").and_then(|v| v.as_f64()),
-                    currency: raw.get("currency").and_then(|v| v.as_str()).map(|s| s.to_string()),
+                    currency: raw
+                        .get("currency")
+                        .and_then(|v| v.as_str())
+                        .map(|s| s.to_string()),
                 })
             }
         }
