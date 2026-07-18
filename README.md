@@ -4,16 +4,16 @@ Native async Rust client for the [VirtualSMS](https://virtualsms.io) REST API v1
 
 VirtualSMS provides on-demand SMS verification numbers, SIM rentals, and residential/mobile
 proxies over a simple REST API. This crate is a first-party, idiomatic Rust client for that
-API directly — it is **not** a wrapper around any third-party or legacy client library.
+API directly -  it is **not** a wrapper around any third-party or legacy client library.
 
 - Async (Tokio), built on [`reqwest`](https://docs.rs/reqwest) + [`serde`](https://docs.rs/serde)
-- Typed errors (`virtualsms::Error`) mapped from HTTP status codes — no string-matching on
+- Typed errors (`virtualsms::Error`) mapped from HTTP status codes -  no string-matching on
   error messages
 - Built-in idempotency keys on every mutating call, and a bounded retry policy for
-  transient failures on reads only (mutating calls are never auto-retried — see
+  transient failures on reads only (mutating calls are never auto-retried -  see
   [Errors](#errors) below)
 - Covers activations/orders, rentals (Full Access + Platform tiers), proxies, account,
-  browser sessions (beta), public tools, and webhooks — 46 methods total
+  browser sessions (beta), public tools, and webhooks -  46 methods total
 
 ## Install
 
@@ -43,7 +43,7 @@ async fn main() -> Result<(), virtualsms::Error> {
     if sms.success {
         println!("code: {:?}", sms.code);
     } else {
-        // Never raises on timeout — returns a result you can retry or cancel.
+        // Never raises on timeout -  returns a result you can retry or cancel.
         client.cancel_order(&order.order_id).await?;
     }
 
@@ -65,13 +65,13 @@ from HTTP status:
 | 401 | `BadKey` | Invalid or missing API key |
 | 402 | `InsufficientBalance` | Top up your balance |
 | 403 | `Forbidden` | Account not allowlisted for this operation |
-| 404 (purchase/rental/proxy-buy) | `NoNumbers` | No stock for that combo right now — try another country/service |
+| 404 (purchase/rental/proxy-buy) | `NoNumbers` | No stock for that combo right now -  try another country/service |
 | 404 (other) | `NotFound` | Resource id not found |
-| 429 | `RateLimited` | Never auto-retried — back off yourself |
+| 429 | `RateLimited` | Never auto-retried -  back off yourself |
 | 5xx on a read | `ServerErrorReadOnly` | Already retried up to 3× internally; safe to retry again |
-| 5xx on a mutating call | `ServerErrorMutating` | **May have already succeeded server-side.** Verify with a read call (`list_orders`, `get_order`, `list_rentals`, etc.) before retrying — never blindly retry a purchase/cancel/rotate |
-| — | `CooldownActive` | `cancel_order`/`swap_number` called during the 120s post-purchase cooldown; raised client-side before a network call |
-| — | `SessionsUnavailable` | Browser sessions are invite-only beta |
+| 5xx on a mutating call | `ServerErrorMutating` | **May have already succeeded server-side.** Verify with a read call (`list_orders`, `get_order`, `list_rentals`, etc.) before retrying -  never blindly retry a purchase/cancel/rotate |
+| -  | `CooldownActive` | `cancel_order`/`swap_number` called during the 120s post-purchase cooldown; raised client-side before a network call |
+| -  | `SessionsUnavailable` | Browser sessions are invite-only beta |
 
 GET requests get a bounded retry (up to 3 attempts, exponential backoff) on network failure or
 5xx. Mutating requests (POST/PUT/PATCH/DELETE) are **never** retried by this client and always
@@ -92,19 +92,19 @@ let client = VirtualSms::with_options(
     ClientOptions { base_url: None, timeout: Some(Duration::from_secs(60)) },
 );
 
-// Public-only client (no API key) — authenticated calls return Error::MissingApiKey.
+// Public-only client (no API key) -  authenticated calls return Error::MissingApiKey.
 let client = VirtualSms::anonymous();
 ```
 
 ## What this SDK does *not* do
 
-- No `register`/`login` — account creation is a web-only flow; this SDK is API-key-based.
-- No raw `wss://.../ws/orders` subscription as a standalone method — `wait_for_sms` polls
+- No `register`/`login` -  account creation is a web-only flow; this SDK is API-key-based.
+- No raw `wss://.../ws/orders` subscription as a standalone method -  `wait_for_sms` polls
   internally (WebSocket racing is a possible v2.1 addition, not in this baseline).
-- No `release_rental` (early release with a partial refund) — gated server-side pending a
+- No `release_rental` (early release with a partial refund) -  gated server-side pending a
   pricing decision; not exposed here until it ships.
 - No session-drive methods (`navigate`/`stop`/`viewer`) beyond
-  `start_manual_registration_session` — those are gated behind a separate beta flag.
+  `start_manual_registration_session` -  those are gated behind a separate beta flag.
 
 ## v1 → v2 breaking change
 
