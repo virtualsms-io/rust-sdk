@@ -31,7 +31,8 @@ cargo add virtualsms
 
 ## Quickstart
 
-1. **Get an API key** at [virtualsms.io/dashboard](https://virtualsms.io/dashboard).
+<!-- TODO: re-point to /dashboard once the frontend migration ships -->
+1. **Get an API key** at [virtualsms.io](https://virtualsms.io).
 2. **Buy a number** for the service you need to verify.
 3. **Wait for the code.**
 
@@ -176,7 +177,7 @@ Yes. Creating a VirtualSMS account issues an API key immediately, at no cost. Yo
 
 - Website: [virtualsms.io](https://virtualsms.io)
 - Docs: [virtualsms.io/docs](https://virtualsms.io/docs)
-- Dashboard: [virtualsms.io/dashboard](https://virtualsms.io/dashboard)
+- Sign up: [virtualsms.io](https://virtualsms.io) (get your API key from the dashboard after signing up)
 - crates.io: [crates.io/crates/virtualsms](https://crates.io/crates/virtualsms)
 
 Works with PHP, Node.js, TypeScript, Python, Ruby, .NET, Go, Rust, Swift, and Java, plus any
