@@ -211,33 +211,26 @@ async fn parse_error_message(resp: reqwest::Response) -> String {
     }
 }
 
-fn map_status_error(status: StatusCode, message: String, path: &str, is_get: bool) -> Error {
+fn map_status_error(status: StatusCode, message: String, _path: &str, is_get: bool) -> Error {
     match status.as_u16() {
         401 => Error::BadKey(message),
         402 => Error::InsufficientBalance(message),
         403 => Error::Forbidden(message),
-        404 => {
-            // A 404 on a *creation* call (purchase / rental-create / proxy-
-            // buy) means "no stock right now", not "route missing" — surface
-            // that distinction so callers know to try another country/
-            // service rather than double-check an id. Deliberately an exact
-            // match, not a substring check: `/rentals/{id}/extend` and
-            // `/rentals/{id}/cancel` also contain "/rentals" but a 404 there
-            // means "that rental id doesn't exist", which is NotFound, not
-            // NoNumbers.
-            let is_creation_call = path == "/customer/purchase"
-                || path == "/rentals"
-                || path == "/rentals/provider"
-                || path == "/proxies";
-            if is_creation_call {
-                Error::NoNumbers(message)
-            } else {
-                Error::NotFound(message)
-            }
-        }
+        404 => Error::NotFound(message),
         429 => Error::RateLimited(message),
         s if s >= 500 => {
-            if is_get {
+            // Out-of-stock / no-numbers-available. The backend has no
+            // distinct status code for this today (confirmed gap -- see SDK
+            // spec "Error model"): a 503 with a body containing "out of
+            // stock" / "no numbers" is otherwise indistinguishable from any
+            // other 5xx. This SDK sniffs the message body to synthesize
+            // this variant client-side. [UNVERIFIED -- backend enhancement
+            // needed: a distinct status/code, e.g. 409, would let SDKs drop
+            // this sniff.]
+            let lower = message.to_lowercase();
+            if lower.contains("out of stock") || lower.contains("no numbers") {
+                Error::NoNumbers(message)
+            } else if is_get {
                 Error::ServerErrorReadOnly { status: s, message }
             } else {
                 Error::ServerErrorMutating { status: s, message }
