@@ -315,7 +315,7 @@ pub struct FindCheapestResult {
 
 // ─── Rentals ───────────────────────────────────────────────────────────────
 //
-// Two tiers, reflected generically (no supplier names):
+// Two tiers:
 //   FullAccess — local SIM inventory, any service.
 //   Platform   — sourced via our global supplier network, one service per
 //                number, 24/72/168h durations only.

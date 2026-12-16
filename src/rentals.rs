@@ -207,8 +207,7 @@ impl VirtualSms {
     }
 
     /// List platform-tier services available in a country with stock +
-    /// retail price. Explicit field allowlist — never forwards an internal
-    /// supplier-code field the backend may include. Public, no auth
+    /// retail price. Explicit field allowlist: returns only the documented fields. Public, no auth
     /// required.
     pub async fn rentals_services(
         &self,
